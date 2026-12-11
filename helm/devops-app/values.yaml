@@ -1,0 +1,30 @@
+replicaCount: 3
+
+image:
+  repository: vihanga21/kubernetes-app
+  tag: v2
+  pullPolicy: IfNotPresent
+
+containerPort: 5000
+
+service:
+  type: ClusterIP
+  port: 80
+
+appMessage: "Welcome to my Kubernetes DevOps Project"
+
+existingSecret: app-secret
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 60
